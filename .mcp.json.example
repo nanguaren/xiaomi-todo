@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "xiaomi-todo": {
+      "command": "python",
+      "args": ["/absolute/path/to/mi_todo_mcp.py"]
+    }
+  }
+}

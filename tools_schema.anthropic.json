@@ -1,0 +1,123 @@
+[
+  {
+    "name": "todo_list",
+    "description": "列出小米笔记「待办」中的事项。返回 JSON：{ok, items:[{id,text,done,subtasks,remindTime,finishTime,...}]}。修改/完成/删除前先用它拿到 id。",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "include_done": {
+          "type": "boolean",
+          "description": "是否包含已完成事项，默认 false"
+        }
+      }
+    }
+  },
+  {
+    "name": "todo_add",
+    "description": "新建一条小米待办。可选提醒时间和子任务。返回创建后的条目（含 id）。",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "待办标题/内容"
+        },
+        "remind": {
+          "type": "string",
+          "description": "提醒时间，本地时间，格式 \"YYYY-MM-DD HH:MM\"，可省略"
+        },
+        "subtasks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "子任务列表，可省略"
+        }
+      },
+      "required": [
+        "text"
+      ]
+    }
+  },
+  {
+    "name": "todo_get",
+    "description": "读取单条待办的详情，返回 JSON。",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "待办 id（用 todo_list 返回的 id 字符串）"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    }
+  },
+  {
+    "name": "todo_update",
+    "description": "修改一条待办的文字或提醒时间。不清空未提供的字段。clear_remind=true 可移除提醒。",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "待办 id（用 todo_list 返回的 id 字符串）"
+        },
+        "text": {
+          "type": "string",
+          "description": "新的标题/内容"
+        },
+        "remind": {
+          "type": "string",
+          "description": "新的提醒时间 \"YYYY-MM-DD HH:MM\""
+        },
+        "clear_remind": {
+          "type": "boolean",
+          "description": "是否清除提醒，默认 false"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    }
+  },
+  {
+    "name": "todo_set_done",
+    "description": "把一条待办标记为完成或未完成。",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "待办 id（用 todo_list 返回的 id 字符串）"
+        },
+        "done": {
+          "type": "boolean",
+          "description": "true=完成，false=取消完成"
+        }
+      },
+      "required": [
+        "id",
+        "done"
+      ]
+    }
+  },
+  {
+    "name": "todo_delete",
+    "description": "删除一条待办（不可恢复）。",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "待办 id（用 todo_list 返回的 id 字符串）"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    }
+  }
+]

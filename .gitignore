@@ -1,0 +1,22 @@
+# 登录凭据（含 passToken，等同账号权限）
+.mi_auth.json
+.mi_token
+.mi_profile/
+
+# 本机 MCP 配置（改成自己的路径后使用）
+.mcp.json
+
+# 打包产物 / 交接目录
+hermes-xiaomi-todo/
+hermes-xiaomi-todo.zip
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 临时文件
+*.log
+.DS_Store
+Thumbs.db
